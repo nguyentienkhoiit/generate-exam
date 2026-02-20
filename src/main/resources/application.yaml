@@ -1,0 +1,78 @@
+telegram:
+  bot:
+    username: generate_exam_bot
+    token: 8342818641:AAFeyQKPRLgWbvMJSCBX6UF7la0k8aDgcwI
+server:
+  port: 9090
+app:
+  error:
+    show-trace: true
+spring:
+  application:
+    name: exam
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+  ai:
+    vectorstore:
+      pgvector:
+        enabled: false
+        #initialize-schema: true
+#    ollama:
+#      base-url: http://localhost:11434
+#      chat:
+#        options:
+#          model: deepseek-r1:14b #llama3.1:8b
+#          temperature: 0.2
+#      embedding:
+#        model: nomic-embed-text
+
+      # ===== EMBEDDING: LOCAL OLLAMA =====
+    ollama:
+      base-url: http://localhost:11434
+      embedding:
+        model: nomic-embed-text
+
+      # ===== CHAT: DEEPSEEK ONLINE =====
+    openai:
+      api-key: sk-85ba0822938c47e19742798e570400b5
+      base-url: https://api.deepseek.com
+      connect-timeout: 30s
+      read-timeout: 300s
+      chat:
+        options:
+          model: deepseek-chat
+          version: v2
+          max-tokens: 8000
+          temperature: 0.2
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/generate_exam
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+
+    hibernate:
+      ddl-auto: update   # validate | update | create | create-drop
+
+    properties:
+      hibernate:
+        type:
+          preferred_uuid_jdbc_type: OTHER
+        format_sql: true
+        show_sql: true
+        jdbc:
+          lob:
+            non_contextual_creation: true
+
+  sql:
+    init:
+      mode: never
