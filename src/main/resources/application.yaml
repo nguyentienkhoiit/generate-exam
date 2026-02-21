@@ -21,15 +21,6 @@ spring:
     vectorstore:
       pgvector:
         enabled: false
-        #initialize-schema: true
-#    ollama:
-#      base-url: http://localhost:11434
-#      chat:
-#        options:
-#          model: deepseek-r1:14b #llama3.1:8b
-#          temperature: 0.2
-#      embedding:
-#        model: nomic-embed-text
 
       # ===== EMBEDDING: LOCAL OLLAMA =====
     ollama:
@@ -61,7 +52,7 @@ spring:
     open-in-view: false
 
     hibernate:
-      ddl-auto: update   # validate | update | create | create-drop
+      ddl-auto: update
 
     properties:
       hibernate:
@@ -72,7 +63,6 @@ spring:
         jdbc:
           lob:
             non_contextual_creation: true
-
   sql:
     init:
       mode: never

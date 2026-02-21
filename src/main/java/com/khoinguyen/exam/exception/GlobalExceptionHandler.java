@@ -28,7 +28,7 @@ public class GlobalExceptionHandler {
         String message = ex.getBindingResult()
                 .getFieldErrors()
                 .stream()
-                .map(err -> err.getField() + ": " + err.getDefaultMessage())
+                .map(err -> STR."\{err.getField()}: \{err.getDefaultMessage()}")
                 .findFirst()
                 .orElse("Validation error");
 

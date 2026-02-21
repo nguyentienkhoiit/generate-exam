@@ -1,7 +1,13 @@
 package com.khoinguyen.exam.service.impl;
 
-import com.khoinguyen.exam.dto.*;
-import com.khoinguyen.exam.service.*;
+import com.khoinguyen.exam.dto.DataFileResponse;
+import com.khoinguyen.exam.dto.ExamDraftRequest;
+import com.khoinguyen.exam.dto.ExamDraftResponse;
+import com.khoinguyen.exam.dto.RenderPromptRequest;
+import com.khoinguyen.exam.service.AgentGenerativeService;
+import com.khoinguyen.exam.service.GenerationAiService;
+import com.khoinguyen.exam.service.PromptRendererService;
+import com.khoinguyen.exam.service.VectorDatabaseService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -33,7 +39,6 @@ public class GenerationAiServiceImpl implements GenerationAiService {
 
         String prompt = promptRendererService.renderPrompt(renderPromptRequest);
         ExamDraftResponse examDraftResponse = agentGenerativeService.generate(prompt);
-        //byte[] pdfDoc = pdfGeneratorService.export(examDraftResponse);
 
         return DataFileResponse.builder()
                 .response(examDraftResponse)
